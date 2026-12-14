@@ -52,6 +52,108 @@
       overflow: auto;
     }
 
+    .loading-screen {
+      display: grid;
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(255, 252, 245, 0.98), rgba(239, 229, 211, 0.98) 72%),
+        var(--paper);
+      opacity: 1;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .loading-screen.is-hidden {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .loading-content {
+      width: min(86%, 360px);
+      text-align: center;
+      transform: translateY(0) scale(1);
+      transition: opacity 0.35s ease, transform 0.5s ease;
+    }
+
+    .loading-screen.is-hidden .loading-content {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.98);
+    }
+
+    .loading-mark {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 1.4rem;
+      place-items: center;
+      border: 1px solid rgba(186, 140, 56, 0.58);
+      border-radius: 50%;
+      color: var(--rust);
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      box-shadow: 0 0 0 6px rgba(186, 140, 56, 0.07);
+      animation: loading-pulse 1.5s ease-in-out infinite;
+    }
+
+    .loading-mark span {
+      margin: 0 0.06em;
+      color: var(--gold);
+      font-size: 0.72em;
+    }
+
+    .loading-title {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 5vw, 1.8rem);
+      font-weight: 400;
+    }
+
+    .loading-message {
+      margin: 0.7rem 0 1.5rem;
+      color: var(--ink-soft);
+      font-size: 0.68rem;
+      letter-spacing: 0.13em;
+    }
+
+    .loading-track {
+      width: 88px;
+      height: 2px;
+      margin: auto;
+      overflow: hidden;
+      background: rgba(186, 140, 56, 0.2);
+    }
+
+    .loading-track::after {
+      display: block;
+      width: 45%;
+      height: 100%;
+      background: var(--gold);
+      content: "";
+      animation: loading-progress 1.1s ease-in-out infinite;
+    }
+
+    @keyframes loading-pulse {
+      50% {
+        box-shadow: 0 0 0 10px rgba(186, 140, 56, 0.03);
+      }
+    }
+
+    @keyframes loading-progress {
+      from {
+        transform: translateX(-110%);
+      }
+
+      to {
+        transform: translateX(230%);
+      }
+    }
+
     button,
     a,
     input,
@@ -100,6 +202,13 @@
       object-fit: cover;
       object-position: 50% 50%;
       background: #a09b88;
+      cursor: pointer;
+      transform: scale(1);
+      transition: transform 160ms ease-out;
+    }
+
+    .entrance.is-tapping .entrance-video {
+      transform: scale(1.018);
     }
 
     .entrance::before,
@@ -381,6 +490,24 @@
 
     .knock-button:hover {
       letter-spacing: 0.24em;
+    }
+
+    .knock-button.is-tapping {
+      animation: knock-button-tap 220ms ease-out;
+    }
+
+    @keyframes knock-button-tap {
+      0% {
+        transform: translateX(-50%) scale(1);
+      }
+
+      45% {
+        transform: translateX(-50%) scale(1.055);
+      }
+
+      100% {
+        transform: translateX(-50%) scale(1);
+      }
     }
 
     .knock-button::before {
@@ -1053,10 +1180,38 @@
       position: relative;
       height: 83px;
       overflow: hidden;
-      border: 1px solid rgba(151, 110, 40, 0.3);
-      border-radius: 3px;
-      background: rgba(255, 252, 245, 0.8);
-      box-shadow: 0 4px 14px rgba(80, 57, 28, 0.08);
+      border: 1px solid rgba(151, 110, 40, 0.48);
+      border-radius: 10px;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.9), transparent 22%),
+        linear-gradient(145deg, #fffaf0, #f4e7ca);
+      box-shadow:
+        0 8px 18px rgba(80, 57, 28, 0.12),
+        inset 0 0 0 3px rgba(186, 140, 56, 0.08);
+    }
+
+    .scratch-card::before,
+    .scratch-card::after {
+      position: absolute;
+      z-index: 2;
+      width: 11px;
+      height: 11px;
+      border-color: rgba(156, 73, 56, 0.58);
+      border-style: solid;
+      content: "";
+      pointer-events: none;
+    }
+
+    .scratch-card::before {
+      top: 7px;
+      left: 7px;
+      border-width: 1px 0 0 1px;
+    }
+
+    .scratch-card::after {
+      right: 7px;
+      bottom: 7px;
+      border-width: 0 1px 1px 0;
     }
 
     .scratch-value {
@@ -1067,6 +1222,9 @@
       color: var(--ink);
       font-family: var(--serif);
       font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
     .scratch-unit canvas {
@@ -1078,6 +1236,7 @@
       cursor: crosshair;
       touch-action: none;
       transition: opacity 0.35s;
+      border-radius: 9px;
     }
 
     .scratch-unit.is-revealed canvas {
@@ -1095,15 +1254,14 @@
     }
 
     .reveal-button {
-      margin-top: 0.35rem;
-      padding: 0.15rem 0.35rem;
-      border: 0;
-      background: transparent;
-      color: var(--rust);
-      cursor: pointer;
-      font-size: 0.62rem;
-      text-decoration: underline;
-      text-underline-offset: 2px;
+      position: absolute;
+      z-index: 3;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
     .countdown {
@@ -1298,44 +1456,35 @@
 
     .venue-card {
       display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      margin-top: 4rem;
+      --venue-gutter: clamp(1.25rem, 4vw, 2.25rem);
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 860px;
+      margin: 4rem auto 0;
       border: 1px solid rgba(73, 51, 40, 0.16);
-      background: rgba(255, 252, 245, 0.55);
-    }
-
-    .venue-art {
-      display: grid;
-      min-height: 245px;
-      place-items: center;
+      border-radius: 20px;
       overflow: hidden;
-      color: inherit;
-      background:
-        radial-gradient(circle at 50% 50%, rgba(255, 252, 245, 0.35), transparent 58%),
-        linear-gradient(145deg, #ddc69b, #b99559);
-      text-decoration: none;
-      transition: filter 0.2s ease;
+      background: rgba(255, 252, 245, 0.55);
+      box-shadow: 0 14px 36px rgba(73, 51, 40, 0.08);
     }
 
-    .venue-art:hover {
-      filter: brightness(1.06);
+    .venue-map {
+      height: clamp(220px, 32vw, 300px);
+      margin: 0 var(--venue-gutter);
+      overflow: hidden;
+      border: 1px solid rgba(73, 51, 40, 0.16);
+      border-radius: 14px;
+      background: var(--paper-deep);
     }
 
-    .venue-art span {
-      display: grid;
-      width: 130px;
-      height: 130px;
-      place-items: center;
-      border: 1px solid rgba(255, 252, 245, 0.8);
-      border-radius: 50%;
-      color: #fffaf0;
-      font-family: var(--serif);
-      font-size: 3.5rem;
+    .venue-map iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
     .venue-info {
-      align-self: center;
-      padding: clamp(1.5rem, 4vw, 3rem);
+      padding: var(--venue-gutter) var(--venue-gutter) 1rem;
     }
 
     .venue-info h3 {
@@ -1352,10 +1501,9 @@
       line-height: 1.8;
     }
 
-    .venue-info .button {
-      min-height: 42px;
-      padding: 0.6rem 1rem;
-      font-size: 0.62rem;
+    .venue-directions {
+      display: flex;
+      margin: 1.15rem var(--venue-gutter) var(--venue-gutter);
     }
 
     @media (max-width: 680px) {
@@ -1402,14 +1550,6 @@
       .timeline-item::before {
         top: 4px;
         left: 3px;
-      }
-
-      .venue-card {
-        grid-template-columns: 1fr;
-      }
-
-      .venue-art {
-        min-height: 185px;
       }
     }
 
@@ -1542,6 +1682,13 @@
 </head>
 
 <body>
+  <div class="loading-screen" id="loading-screen" role="status" aria-live="polite">
+    <div class="loading-content">
+      <p class="loading-title">Your invitation is on the way</p>
+      <p class="loading-message">A little moment while everything is prepared</p>
+      <div class="loading-track" aria-hidden="true"></div>
+    </div>
+  </div>
   <main>
     <section class="entrance" id="entrance" aria-label="Wedding invitation entrance">
       <video class="entrance-video" id="entrance-video" muted playsinline preload="auto" aria-hidden="true">
@@ -1669,7 +1816,6 @@
         <nav class="nav-links" aria-label="Main navigation">
           <a href="#story">Our story</a>
           <a href="#details">The day</a>
-          <a href="#rsvp">RSVP</a>
           <button class="audio-toggle" id="audio-toggle" type="button" aria-pressed="true"
             aria-label="Turn background music off">
             <span class="audio-icon" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1679,9 +1825,11 @@
       </header>
 
       <audio id="background-music" src="bgm.mp3" loop preload="none" aria-hidden="true"></audio>
+      <audio id="door-tuck-sound" src="door-tuck-sound.mp3" preload="auto" aria-hidden="true"></audio>
 
       <section class="hero" id="home">
         <div class="hero-backdrop" aria-hidden="true">
+
           <video muted loop playsinline preload="metadata">
             <source src="yellow%20ring%20video%202.mp4" type="video/mp4" />
           </video>
@@ -1705,7 +1853,7 @@
               <div class="scratch-card">
                 <span class="scratch-value">28</span>
                 <canvas aria-hidden="true"></canvas>
-                <button class="reveal-button" type="button" aria-label="Reveal wedding day, 28">Reveal</button>
+                <button class="reveal-button" type="button" aria-label="Reveal wedding day, 28"></button>
               </div>
               <span class="scratch-label">DAY</span>
             </div>
@@ -1713,7 +1861,7 @@
               <div class="scratch-card">
                 <span class="scratch-value">JAN</span>
                 <canvas aria-hidden="true"></canvas>
-                <button class="reveal-button" type="button" aria-label="Reveal wedding month, January">Reveal</button>
+                <button class="reveal-button" type="button" aria-label="Reveal wedding month, January"></button>
               </div>
               <span class="scratch-label">MONTH</span>
             </div>
@@ -1721,7 +1869,7 @@
               <div class="scratch-card">
                 <span class="scratch-value">2027</span>
                 <canvas aria-hidden="true"></canvas>
-                <button class="reveal-button" type="button" aria-label="Reveal wedding year, 2027">Reveal</button>
+                <button class="reveal-button" type="button" aria-label="Reveal wedding year, 2027"></button>
               </div>
               <span class="scratch-label">YEAR</span>
             </div>
@@ -1743,7 +1891,42 @@
           <div class="countdown-unit"><strong id="count-seconds">--</strong><span>SECONDS</span></div>
         </div>
       </section>
-
+      <section class="section details reveal-on-scroll" id="details">
+        <div class="section-inner">
+          <div class="details-heading">
+            <p class="eyebrow">Joyfully, we invite you</p>
+            <h2 class="section-heading">The celebrations</h2>
+          </div>
+          <ol class="timeline">
+            <li class="timeline-item">
+              <span class="timeline-date">Wednesday, 27 January 2027 · 6:30 PM onwards</span>
+              <h3>Reception</h3>
+              <p>Join us for an evening of celebration</p>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-date">Thursday, 28 January 2027 · 9:00–10:30 AM</span>
+              <h3>Wedding Ceremony</h3>
+              <p>We look forward to celebrating with you</p>
+            </li>
+          </ol>
+          <article class="venue-card">
+            <div class="venue-info">
+              <p class="eyebrow">The place</p>
+              <h3>NRP Mahal</h3>
+              <p>513, Sunnambu Kolathur Main Rd,<br />Kovilambakkam, Tambaram,<br />Tamil Nadu 600129</p>
+            </div>
+            <div class="venue-map">
+              <iframe title="Map showing NRP Mahal in Kovilambakkam"
+                src="https://maps.google.com/maps?q=NRP%20Mahal%2C%20513%20Sunnambu%20Kolathur%20Main%20Rd%2C%20Kovilambakkam%2C%20Tambaram%2C%20Tamil%20Nadu%20600129&amp;output=embed"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen>
+              </iframe>
+            </div>
+            <a class="button venue-directions" href="https://maps.app.goo.gl/vVpoCz6R4WruGJjL6" target="_blank"
+              rel="noopener noreferrer">Open in Google Maps</a>
+          </article>
+          <p class="story-note">Festive attire · We can’t wait to celebrate with you.</p>
+        </div>
+      </section>
       <section class="section story reveal-on-scroll" id="story">
         <div class="section-inner story-inner">
           <p class="eyebrow">Two hearts, one beautiful beginning</p>
@@ -1768,38 +1951,7 @@
         </div>
       </section>
 
-      <section class="section details reveal-on-scroll" id="details">
-        <div class="section-inner">
-          <div class="details-heading">
-            <p class="eyebrow">Joyfully, we invite you</p>
-            <h2 class="section-heading">The celebrations</h2>
-          </div>
-          <ol class="timeline">
-            <li class="timeline-item">
-              <span class="timeline-date">Wednesday, 27 January 2027 · 6:30 PM onwards</span>
-              <h3>Reception</h3>
-              <p>Join us for an evening of celebration</p>
-            </li>
-            <li class="timeline-item">
-              <span class="timeline-date">Thursday, 28 January 2027 · 9:00–10:30 AM</span>
-              <h3>Wedding Ceremony</h3>
-              <p>We look forward to celebrating with you</p>
-            </li>
-          </ol>
-          <article class="venue-card">
-            <a class="venue-art" href="https://maps.app.goo.gl/vVpoCz6R4WruGJjL6" target="_blank"
-              rel="noopener noreferrer" aria-label="Open NRP Mahal in Google Maps"><span aria-hidden="true">⌖</span></a>
-            <div class="venue-info">
-              <p class="eyebrow">The place</p>
-              <h3>NRP Mahal</h3>
-              <p>513, Sunnambu Kolathur Main Rd,<br />Kovilambakkam, Tambaram,<br />Tamil Nadu 600129</p>
-              <a class="button" href="https://maps.app.goo.gl/vVpoCz6R4WruGJjL6" target="_blank"
-                rel="noopener noreferrer">Open in Google Maps</a>
-            </div>
-          </article>
-          <p class="story-note">Festive attire · We can’t wait to celebrate with you.</p>
-        </div>
-      </section>
+
 
       <section class="section rsvp reveal-on-scroll" id="rsvp">
         <div class="section-inner">
@@ -1829,10 +1981,45 @@
     const audioToggle = document.querySelector("#audio-toggle");
     const audioLabel = document.querySelector("#audio-label");
     const backgroundMusic = document.querySelector("#background-music");
+    const doorTuckSound = document.querySelector("#door-tuck-sound");
     const typedLine = document.querySelector("#typed-line");
     const heroVideos = [...document.querySelectorAll(".hero-backdrop video")];
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const weddingDate = new Date("2027-01-28T09:00:00+05:30");
+
+    async function dismissLoadingScreen() {
+      const loadingScreen = document.querySelector("#loading-screen");
+      const startTime = performance.now();
+      const waitForEvent = (element, eventName) => new Promise((resolve) => {
+        element.addEventListener(eventName, resolve, { once: true });
+        element.addEventListener("error", resolve, { once: true });
+      });
+      const assetPromises = [
+        ...[...document.images].map((image) => image.complete
+          ? Promise.resolve()
+          : waitForEvent(image, "load")),
+        entranceVideo.readyState >= 1
+          ? Promise.resolve()
+          : waitForEvent(entranceVideo, "loadedmetadata")
+      ];
+
+      let timeoutId;
+      const assetTimeout = new Promise((resolve) => {
+        timeoutId = window.setTimeout(() => {
+          console.warn("Some invitation assets did not finish loading; showing the invitation anyway.");
+          resolve();
+        }, 8000);
+      });
+      await Promise.race([Promise.all(assetPromises), assetTimeout]);
+      window.clearTimeout(timeoutId);
+      await new Promise((resolve) => window.setTimeout(
+        resolve,
+        Math.max(0, 2000 - (performance.now() - startTime))
+      ));
+      loadingScreen.classList.add("is-hidden");
+    }
+
+    dismissLoadingScreen();
 
     let knocks = 0;
     let entranceFinished = false;
@@ -1863,24 +2050,36 @@
         canvas.height = Math.round(bounds.height * scale);
         context.scale(scale, scale);
         const gradient = context.createLinearGradient(0, 0, bounds.width, bounds.height);
-        gradient.addColorStop(0, "#d4b568");
-        gradient.addColorStop(0.5, "#ead59a");
-        gradient.addColorStop(1, "#c8a85f");
+        gradient.addColorStop(0, "#a9782d");
+        gradient.addColorStop(0.18, "#ddb85f");
+        gradient.addColorStop(0.48, "#f1dfa0");
+        gradient.addColorStop(0.68, "#c99e48");
+        gradient.addColorStop(1, "#927026");
         context.fillStyle = gradient;
         context.fillRect(0, 0, bounds.width, bounds.height);
-        context.fillStyle = "rgba(255, 250, 229, 0.48)";
-        for (let x = 7; x < bounds.width; x += 13) {
-          for (let y = 7; y < bounds.height; y += 13) {
-            context.beginPath();
-            context.arc(x, y, 0.8, 0, Math.PI * 2);
-            context.fill();
-          }
+
+        context.save();
+        context.globalAlpha = 0.22;
+        context.strokeStyle = "#fff7cf";
+        context.lineWidth = 1;
+        for (let x = -bounds.height; x < bounds.width + bounds.height; x += 12) {
+          context.beginPath();
+          context.moveTo(x, 0);
+          context.lineTo(x + bounds.height, bounds.height);
+          context.stroke();
         }
-        context.fillStyle = "#70572d";
-        context.font = "600 9px 'DM Sans', sans-serif";
+        context.restore();
+
+        context.fillStyle = "#5f451f";
+        context.shadowColor = "rgba(255, 248, 205, 0.9)";
+        context.shadowBlur = 1;
+        context.font = "700 8px 'DM Sans', sans-serif";
+        context.letterSpacing = "1.5px";
         context.textAlign = "center";
         context.textBaseline = "middle";
-        context.fillText("SCRATCH HERE", bounds.width / 2, bounds.height / 2);
+        context.fillText("SCRATCH", bounds.width / 2, bounds.height / 2 - 5);
+        context.font = "600 7px 'DM Sans', sans-serif";
+        context.fillText("HERE", bounds.width / 2, bounds.height / 2 + 8);
 
         let isScratching = false;
         let moveCount = 0;
@@ -1983,6 +2182,18 @@
     }
 
     function playKnock() {
+      if (!audioEnabled) return;
+      doorTuckSound.volume = 0.8;
+      doorTuckSound.currentTime = 0;
+      const playPromise = doorTuckSound.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => playSynthKnock());
+        return;
+      }
+      playSynthKnock();
+    }
+
+    function playSynthKnock() {
       const context = getAudioContext();
       if (!context || !audioEnabled) return;
       const now = context.currentTime;
@@ -2024,7 +2235,17 @@
       }
     }
 
-    knockButton.addEventListener("click", () => {
+    function registerKnock() {
+      entrance.classList.remove("is-tapping");
+      knockButton.classList.remove("is-tapping");
+      void entrance.offsetWidth;
+      entrance.classList.add("is-tapping");
+      knockButton.classList.add("is-tapping");
+      window.setTimeout(() => {
+        entrance.classList.remove("is-tapping");
+        knockButton.classList.remove("is-tapping");
+      }, 220);
+
       if (knocks >= 3) return;
       knocks += 1;
       knockDots[knocks - 1].classList.add("is-hit");
@@ -2040,6 +2261,7 @@
       if (audioEnabled) startBackgroundMusic();
       entrance.classList.add("is-opening");
       entranceVideo.currentTime = 0;
+      entranceVideo.playbackRate = 1.35;
       entranceVideo.play().catch(() => { });
       const finishEntrance = () => {
         if (entranceFinished) return;
@@ -2052,8 +2274,11 @@
         startHeroTyping();
       };
       entranceVideo.onended = finishEntrance;
-      window.setTimeout(finishEntrance, 5500);
-    });
+      window.setTimeout(finishEntrance, 4200);
+    }
+
+    knockButton.addEventListener("click", registerKnock);
+    entranceVideo.addEventListener("click", registerKnock);
 
     audioToggle.addEventListener("click", () => setAudioEnabled(!audioEnabled));
   </script>
