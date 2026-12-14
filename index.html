@@ -1,0 +1,2065 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8f2e7" />
+  <meta name="description"
+    content="Join M. Manoj Kumar and C. Boomika as they celebrate their wedding at NRP Mahal, Kovilambakkam." />
+  <title>M. Manoj Kumar &amp; C. Boomika — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Allura&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f2e7;
+      --paper-deep: #efe5d3;
+      --ink: #493328;
+      --ink-soft: #776454;
+      --sage: #8e9b7d;
+      --rust: #9c4938;
+      --gold: #ba8c38;
+      --white: #fffcf5;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", sans-serif;
+      --script: "Allura", cursive;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.is-unlocked {
+      overflow: auto;
+    }
+
+    button,
+    a,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--rust);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .serif {
+      font-family: var(--serif);
+    }
+
+    .entrance {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      overflow: hidden;
+      isolation: isolate;
+      background: #a09b88;
+      transition: visibility 1.4s;
+    }
+
+    .entrance-video {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+      background: #a09b88;
+    }
+
+    .entrance::before,
+    .entrance::after {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+    }
+
+    .entrance::before {
+      background:
+        linear-gradient(90deg, rgba(33, 25, 16, 0.16), transparent 25%, transparent 75%, rgba(33, 25, 16, 0.16)),
+        radial-gradient(ellipse at 50% 50%, transparent 38%, rgba(34, 24, 15, 0.18));
+    }
+
+    .entrance .garden-side {
+      display: none;
+    }
+
+    .entrance.is-finished {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .entrance-copy {
+      position: absolute;
+      z-index: 3;
+      top: 3.5%;
+      left: 50%;
+      width: min(90%, 520px);
+      color: #fff2dd;
+      text-align: center;
+      text-shadow: 0 2px 10px rgba(37, 20, 10, 0.8);
+      transform: translateX(-50%);
+    }
+
+    .entrance-copy .eyebrow {
+      color: #f0d9ae;
+      font-size: 0.57rem;
+      letter-spacing: 0.24em;
+    }
+
+    .entrance-copy h1 {
+      margin: 0.35rem 0 0;
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 2vw, 1.5rem);
+      font-weight: 400;
+    }
+
+    .entrance-copy p:last-child {
+      display: none;
+    }
+
+    .door-frame {
+      position: absolute;
+      z-index: 1;
+      inset: 0 auto 0 50%;
+      width: min(58vw, 960px);
+      height: 100%;
+      margin: 0;
+      transform: translateX(-50%);
+      perspective: 1800px;
+      display: none;
+    }
+
+    .door-frame::before {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at center, rgba(255, 234, 194, 0.94), rgba(255, 247, 225, 0.7) 31%, transparent 72%),
+        linear-gradient(90deg, rgba(246, 232, 207, 0.5), transparent 50%, rgba(246, 232, 207, 0.5));
+      content: "";
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .entrance.is-opening .door-frame::before {
+      opacity: 1;
+    }
+
+    .door {
+      position: relative;
+      display: grid;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      grid-template-columns: 1fr 1fr;
+      transform-style: preserve-3d;
+    }
+
+    .door-leaf {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      border: 9px solid #5b321a;
+      background:
+        linear-gradient(90deg, rgba(33, 18, 8, 0.42), transparent 12%, rgba(237, 177, 104, 0.14) 47%, rgba(32, 17, 7, 0.33)),
+        repeating-linear-gradient(90deg, #754018 0, #8c4f23 6px, #a1602b 13px, #74401e 20px, #935226 29px, #69391b 38px);
+      box-shadow:
+        inset 0 0 0 2px rgba(53, 26, 10, 0.72),
+        inset 0 0 0 6px rgba(195, 126, 62, 0.34),
+        inset 0 0 34px rgba(31, 16, 7, 0.57),
+        0 0 16px rgba(32, 20, 12, 0.23);
+      backface-visibility: hidden;
+      transform-origin: center left;
+      transition: transform 1.6s cubic-bezier(0.65, 0, 0.25, 1);
+    }
+
+    .door-leaf:first-child {
+      border-right-width: 5px;
+      transform-origin: left center;
+    }
+
+    .door-leaf:last-child {
+      border-left-width: 5px;
+      transform-origin: right center;
+      background:
+        linear-gradient(270deg, rgba(33, 18, 8, 0.42), transparent 12%, rgba(237, 177, 104, 0.14) 47%, rgba(32, 17, 7, 0.33)),
+        repeating-linear-gradient(270deg, #754018 0, #8c4f23 6px, #a1602b 13px, #74401e 20px, #935226 29px, #69391b 38px);
+    }
+
+    .door-panel {
+      position: absolute;
+      inset: 3% 8% 35%;
+      border: 5px solid #60371d;
+      background:
+        linear-gradient(135deg, rgba(226, 164, 91, 0.08), transparent 36%, rgba(37, 18, 8, 0.2)),
+        repeating-linear-gradient(0deg, rgba(45, 22, 9, 0.06) 0 2px, transparent 2px 7px);
+      box-shadow:
+        inset 0 0 0 2px rgba(192, 130, 65, 0.5),
+        inset 0 0 0 7px rgba(49, 23, 9, 0.46),
+        0 1px 5px rgba(32, 17, 8, 0.7);
+    }
+
+    .door-panel.lower {
+      inset: 76% 8% 3%;
+      border-width: 5px;
+    }
+
+    .door-panel.middle {
+      position: absolute;
+      inset: 67% 5% auto;
+      height: 5.5%;
+      border-width: 4px;
+      background: linear-gradient(180deg, #a66a35, #60371d 45%, #b4773d 58%, #563019);
+      box-shadow: 0 2px 5px rgba(33, 17, 7, 0.7);
+    }
+
+    .door-carving {
+      position: absolute;
+      top: 4%;
+      left: 13%;
+      width: 74%;
+      height: 59%;
+      overflow: visible;
+      opacity: 0.86;
+      filter: drop-shadow(1px 2px 1px rgba(33, 16, 7, 0.85));
+    }
+
+    .door-carving path {
+      fill: none;
+      stroke: #4a2714;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 4;
+    }
+
+    .door-carving .carved-highlight {
+      stroke: #d29a5a;
+      stroke-width: 1.5;
+      opacity: 0.8;
+    }
+
+    .door-carving .carved-leaf {
+      fill: rgba(68, 34, 15, 0.48);
+      stroke-width: 3;
+    }
+
+    .door-handle {
+      position: absolute;
+      z-index: 2;
+      top: 62%;
+      right: 6%;
+      width: 17px;
+      height: 84px;
+      border: 2px solid #352b20;
+      border-radius: 7px;
+      background: linear-gradient(90deg, #201c17, #73614a 45%, #30271d);
+      box-shadow: 1px 2px 5px rgba(22, 13, 8, 0.75), inset 0 0 0 2px rgba(196, 161, 111, 0.26);
+    }
+
+    .door-handle::before {
+      position: absolute;
+      top: 48%;
+      right: -25px;
+      width: 30px;
+      height: 7px;
+      border: 1px solid #3c3022;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #a18a69, #30271d 62%);
+      box-shadow: 1px 2px 3px rgba(20, 12, 7, 0.7);
+      content: "";
+    }
+
+    .door-handle::after {
+      position: absolute;
+      top: calc(48% - 5px);
+      right: -3px;
+      width: 10px;
+      height: 16px;
+      border: 1px solid #988364;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #c0a475, #493a26 70%);
+      content: "";
+    }
+
+    .door-leaf:last-child .door-handle {
+      right: auto;
+      left: 6%;
+    }
+
+    .door-leaf:last-child .door-handle::before {
+      right: auto;
+      left: -25px;
+    }
+
+    .door-hinge {
+      position: absolute;
+      top: 43%;
+      left: 1%;
+      width: 10px;
+      height: 52px;
+      border: 1px solid #332a20;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #201c18, #796346, #29231a);
+      box-shadow: 1px 1px 4px rgba(20, 12, 7, 0.7);
+    }
+
+    .door-hinge.lower {
+      top: 77%;
+    }
+
+    .entrance.is-opening .door-leaf:first-child {
+      transform: rotateY(-105deg);
+    }
+
+    .entrance.is-opening .door-leaf:last-child {
+      transform: rotateY(105deg);
+    }
+
+    .entrance.is-opening .knock-button,
+    .entrance.is-opening .entrance-copy,
+    .entrance.is-opening .knock-count {
+      opacity: 0;
+    }
+
+    .knock-button {
+      position: absolute;
+      z-index: 4;
+      top: 57%;
+      left: 50%;
+      width: min(90%, 390px);
+      padding: 1rem 0.8rem;
+      border: 0;
+      background: transparent;
+      color: #fff8eb;
+      cursor: pointer;
+      font-family: var(--serif);
+      font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+      letter-spacing: 0.2em;
+      text-align: center;
+      text-shadow: 0 2px 5px rgba(22, 12, 6, 0.9);
+      transform: translateX(-50%);
+      transition: opacity 0.35s, letter-spacing 0.2s;
+    }
+
+    .knock-button:hover {
+      letter-spacing: 0.24em;
+    }
+
+    .knock-button::before {
+      position: absolute;
+      top: -69px;
+      left: calc(50% - 35px);
+      width: 70px;
+      height: 70px;
+      border: 1px solid rgba(255, 244, 221, 0.72);
+      border-radius: 50%;
+      box-shadow: 0 0 16px rgba(255, 233, 193, 0.17), inset 0 0 14px rgba(255, 233, 193, 0.08);
+      content: "";
+      animation: knock-pulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes knock-pulse {
+      50% {
+        box-shadow: 0 0 24px rgba(255, 233, 193, 0.39), inset 0 0 20px rgba(255, 233, 193, 0.18);
+      }
+    }
+
+    .knock-button:disabled {
+      cursor: default;
+      opacity: 0;
+    }
+
+    .knock-count {
+      display: flex;
+      position: absolute;
+      z-index: 4;
+      top: 66.5%;
+      left: 50%;
+      gap: 8px;
+      transform: translateX(-50%);
+    }
+
+    .knock-count span {
+      width: 5px;
+      height: 5px;
+      border: 1px solid rgba(255, 246, 230, 0.78);
+      border-radius: 50%;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .knock-count span.is-hit {
+      background: #f3d9a8;
+      transform: scale(1.25);
+    }
+
+    .garden-side {
+      position: absolute;
+      z-index: 1;
+      bottom: -3%;
+      left: 0;
+      width: min(29vw, 390px);
+      height: 100%;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 4px rgba(38, 29, 18, 0.32));
+    }
+
+    .garden-side.right {
+      right: 0;
+      left: auto;
+      transform: scaleX(-1);
+    }
+
+    .garden-side svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .page {
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 1s ease 0.3s, visibility 1s;
+    }
+
+    .page.is-visible {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .site-header {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      right: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.35rem 7vw;
+    }
+
+    .wordmark {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.1rem, 3vw, 2.5rem);
+    }
+
+    .nav-links a {
+      color: var(--ink-soft);
+      font-size: 0.72rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--rust);
+    }
+
+    .audio-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.53rem 0.75rem;
+      border: 1px solid rgba(38, 61, 50, 0.2);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 0.68rem;
+    }
+
+    .audio-icon {
+      display: inline-flex;
+      height: 13px;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .audio-icon i {
+      width: 2px;
+      height: 5px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+
+    .audio-toggle[aria-pressed="true"] .audio-icon i {
+      animation: equalize 0.8s ease-in-out infinite alternate;
+    }
+
+    .audio-toggle[aria-pressed="true"] .audio-icon i:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .audio-toggle[aria-pressed="true"] .audio-icon i:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes equalize {
+      to {
+        height: 12px;
+      }
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      isolation: isolate;
+      min-height: min(820px, 100svh);
+      overflow: hidden;
+      place-items: center;
+      padding: 8rem 1.5rem 5rem;
+      background:
+        radial-gradient(ellipse at 50% 51%, rgba(255, 253, 248, 0.92) 0%, rgba(255, 253, 248, 0.62) 26%, transparent 57%),
+        linear-gradient(145deg, #ede6d9, #f8f4ec 52%, #e8e2d5);
+      text-align: center;
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      display: grid;
+      overflow: hidden;
+      place-items: center;
+      pointer-events: none;
+    }
+
+    .hero-backdrop video {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .hero-backdrop video:first-child {
+      opacity: 0.72;
+    }
+
+    .hero-backdrop video:nth-child(2) {
+      opacity: 0.8;
+    }
+
+    .hero-backdrop-wash {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at center, rgba(255, 253, 248, 0.58), rgba(255, 253, 248, 0.12) 55%, rgba(248, 242, 231, 0.24)),
+        linear-gradient(180deg, rgba(248, 242, 231, 0.2), transparent 25%, transparent 76%, rgba(248, 242, 231, 0.36));
+    }
+
+    @keyframes ring-film-fade {
+
+      0%,
+      100% {
+        opacity: 0.12;
+      }
+
+      50% {
+        opacity: 0.34;
+      }
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      top: 18%;
+      width: min(32vw, 360px);
+      height: 68%;
+      content: "";
+      opacity: 0.52;
+      pointer-events: none;
+      background-repeat: no-repeat;
+      background-size: contain;
+    }
+
+    .hero::before,
+    .hero::after {
+      opacity: 0.22;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 760px);
+    }
+
+    .hero-inner .eyebrow {
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(3.7rem, 10.5vw, 8.6rem);
+      font-weight: 400;
+      letter-spacing: -0.07em;
+      line-height: 0.92;
+    }
+
+    .hero h1 span {
+      display: block;
+      margin: -0.02em 0;
+      color: var(--rust);
+      font-family: var(--script);
+      font-size: 0.6em;
+      letter-spacing: 0;
+      line-height: 0.95;
+    }
+
+    .hero-subtitle {
+      margin: 1.7rem 0 1.5rem;
+      color: var(--ink-soft);
+      font-family: var(--serif);
+      font-size: clamp(1rem, 2vw, 1.32rem);
+      font-style: italic;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 1px;
+      height: 1em;
+      margin-left: 0.2em;
+      vertical-align: -0.12em;
+      background: currentColor;
+      animation: cursor-blink 0.85s steps(2, start) infinite;
+    }
+
+    @keyframes cursor-blink {
+      to {
+        visibility: hidden;
+      }
+    }
+
+    .hero-date {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--ink);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .hero-date::before,
+    .hero-date::after {
+      width: 31px;
+      height: 1px;
+      background: var(--gold);
+      content: "";
+    }
+
+    .hero-location {
+      margin: 0.65rem 0 2.1rem;
+      color: #777267;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.5rem;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--white);
+      cursor: pointer;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+    }
+
+    .button:hover {
+      background: transparent;
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--ink-soft);
+      font-size: 0.61rem;
+      letter-spacing: 0.17em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transform: translateX(-50%);
+    }
+
+    .scroll-cue::after {
+      width: 1px;
+      height: 25px;
+      background: var(--gold);
+      content: "";
+    }
+
+    .section {
+      padding: clamp(5rem, 11vw, 9rem) 1.5rem;
+    }
+
+    .section-inner {
+      width: min(100%, 1040px);
+      margin: 0 auto;
+    }
+
+    .story {
+      background: var(--white);
+      text-align: center;
+    }
+
+    .story-inner {
+      max-width: 660px;
+    }
+
+    .section-heading {
+      margin: 0.85rem 0 1.2rem;
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5.2vw, 4.5rem);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      line-height: 1.07;
+    }
+
+    .story-copy {
+      margin: 0 auto;
+      color: #687368;
+      font-family: var(--serif);
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      line-height: 1.85;
+    }
+
+    .story-flourish {
+      display: inline-block;
+      margin-top: 1.7rem;
+      color: var(--rust);
+      font-family: var(--script);
+      font-size: 2rem;
+    }
+
+    .details {
+      position: relative;
+      overflow: hidden;
+      background: var(--paper-deep);
+    }
+
+    .details::after {
+      position: absolute;
+      top: -30%;
+      right: -16%;
+      width: 50vw;
+      height: 140%;
+      border: 1px solid rgba(91, 109, 82, 0.15);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .details-heading {
+      margin-bottom: 3.5rem;
+      text-align: center;
+    }
+
+    .detail-grid {
+      display: grid;
+      position: relative;
+      z-index: 1;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      border: 1px solid rgba(38, 61, 50, 0.18);
+      background: rgba(38, 61, 50, 0.18);
+    }
+
+    .detail-card {
+      min-height: 255px;
+      padding: clamp(1.5rem, 4vw, 3rem) 1.2rem;
+      background: var(--paper-deep);
+      text-align: center;
+    }
+
+    .detail-symbol {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 1.3rem;
+      place-items: center;
+      border: 1px solid rgba(182, 111, 81, 0.55);
+      border-radius: 50%;
+      color: var(--rust);
+      font-family: var(--serif);
+      font-size: 1.15rem;
+    }
+
+    .detail-card h3 {
+      margin: 0 0 0.65rem;
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+    }
+
+    .detail-card p {
+      margin: 0;
+      color: #687368;
+      font-size: 0.78rem;
+      line-height: 1.8;
+    }
+
+    .story-note {
+      margin: 2rem 0 0;
+      color: #797367;
+      font-size: 0.69rem;
+      text-align: center;
+    }
+
+    .rsvp {
+      background: var(--ink);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .rsvp .eyebrow {
+      color: #d9b685;
+    }
+
+    .rsvp .section-heading {
+      margin-bottom: 0.75rem;
+    }
+
+    .rsvp-copy {
+      margin: 0 auto 1.7rem;
+      color: #d3d9d0;
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-style: italic;
+    }
+
+    .rsvp .button {
+      border-color: var(--paper);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .rsvp .button:hover {
+      background: transparent;
+      color: var(--paper);
+    }
+
+    .rsvp-email {
+      margin: 1rem 0 0;
+      color: #c3cdc2;
+      font-size: 0.68rem;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.3rem 7vw;
+      background: #1d3128;
+      color: #b7c1b6;
+      font-size: 0.65rem;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+
+    .footer a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .motion-enabled .reveal-on-scroll:not(.is-in-view) {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .reveal-on-scroll {
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .reveal-on-scroll.is-in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .hero {
+      min-height: min(900px, 100svh);
+      background:
+        radial-gradient(ellipse at 50% 43%, rgba(255, 253, 248, 0.96), rgba(255, 253, 248, 0.66) 35%, transparent 70%),
+        linear-gradient(145deg, #f3ead9, #fbf8f0 52%, #eee4d3);
+    }
+
+    .hero-inner .eyebrow {
+      color: #966c27;
+      font-family: var(--serif);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: none;
+    }
+
+    .hero-ganapati {
+      position: absolute;
+      top: -4.7rem;
+      left: 50%;
+      width: clamp(52px, 6vw, 74px);
+      height: auto;
+      filter: drop-shadow(0 2px 3px rgba(73, 51, 40, 0.16));
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .hero-ornament {
+      display: block;
+      width: min(250px, 68vw);
+      height: 54px;
+      margin: 0.4rem auto 0.5rem;
+      background: url("decor_1.png") center / contain no-repeat;
+      pointer-events: none;
+    }
+
+    .hero-title-frame {
+      position: relative;
+      display: grid;
+      width: min(100%, clamp(280px, 31vw, 390px));
+      aspect-ratio: 1;
+      margin: 0 auto;
+      place-items: center;
+    }
+
+    .hero-title-frame img {
+
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0.82;
+      pointer-events: none;
+    }
+
+    .hero .hero-title-frame h1 {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+      letter-spacing: -0.045em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.6rem, 9.5vw, 7.3rem);
+      letter-spacing: -0.055em;
+    }
+
+    .hero h1 span {
+      margin: 0.1em 0;
+      color: #a44f3c;
+      font-size: 0.47em;
+    }
+
+    .hero-subtitle {
+      margin-top: 1.2rem;
+    }
+
+    .hero-date {
+      margin-top: 1.8rem;
+    }
+
+    .hero-location {
+      margin-bottom: 1.7rem;
+    }
+
+    .date-reveal {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(74px, 104px));
+      justify-content: center;
+      gap: 0.7rem;
+      margin: 2rem auto 1.7rem;
+    }
+
+    .scratch-unit {
+      text-align: center;
+    }
+
+    .scratch-card {
+      position: relative;
+      height: 83px;
+      overflow: hidden;
+      border: 1px solid rgba(151, 110, 40, 0.3);
+      border-radius: 3px;
+      background: rgba(255, 252, 245, 0.8);
+      box-shadow: 0 4px 14px rgba(80, 57, 28, 0.08);
+    }
+
+    .scratch-value {
+      display: grid;
+      position: absolute;
+      inset: 0;
+      place-items: center;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.8rem;
+    }
+
+    .scratch-unit canvas {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+      transition: opacity 0.35s;
+    }
+
+    .scratch-unit.is-revealed canvas {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scratch-label {
+      display: block;
+      margin-top: 0.4rem;
+      color: #947646;
+      font-size: 0.55rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+    }
+
+    .reveal-button {
+      margin-top: 0.35rem;
+      padding: 0.15rem 0.35rem;
+      border: 0;
+      background: transparent;
+      color: var(--rust);
+      cursor: pointer;
+      font-size: 0.62rem;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .countdown {
+      padding: clamp(4.5rem, 8vw, 7rem) 1.5rem;
+      background: var(--white);
+      text-align: center;
+    }
+
+    .countdown .section-heading {
+      margin-bottom: 0.45rem;
+    }
+
+    .countdown-date {
+      margin: 0 0 2.4rem;
+      color: var(--ink-soft);
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: italic;
+    }
+
+    .countdown-grid {
+      display: grid;
+      width: min(100%, 560px);
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin: 0 auto;
+    }
+
+    .countdown-unit {
+      padding: 1rem 0.4rem;
+      border-top: 1px solid rgba(186, 140, 56, 0.6);
+    }
+
+    .countdown-unit strong {
+      display: block;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(1.7rem, 5vw, 2.7rem);
+      font-weight: 400;
+    }
+
+    .countdown-unit span {
+      color: #927d60;
+      font-size: 0.57rem;
+      letter-spacing: 0.15em;
+    }
+
+    .story {
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(255, 252, 245, 0.75), transparent 70%),
+        var(--paper);
+    }
+
+    .couple-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.2rem, 4vw, 3rem);
+      margin-top: 3.2rem;
+    }
+
+    .couple-card {
+      position: relative;
+      min-height: 270px;
+      padding: clamp(1.5rem, 4vw, 2.6rem) 1.2rem;
+      border: 1px solid rgba(186, 140, 56, 0.3);
+      background: rgba(255, 252, 245, 0.67);
+      text-align: center;
+    }
+
+    .couple-card::before,
+    .couple-card::after {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-color: var(--gold);
+      border-style: solid;
+      content: "";
+    }
+
+    .couple-card::before {
+      top: 8px;
+      left: 8px;
+      border-width: 1px 0 0 1px;
+    }
+
+    .couple-card::after {
+      right: 8px;
+      bottom: 8px;
+      border-width: 0 1px 1px 0;
+    }
+
+    .couple-monogram {
+      display: grid;
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 1.15rem;
+      place-items: center;
+      border: 1px solid rgba(186, 140, 56, 0.65);
+      border-radius: 50%;
+      color: var(--rust);
+      font-family: var(--script);
+      font-size: 2.5rem;
+    }
+
+    .couple-card h3 {
+      margin: 0 0 0.55rem;
+      font-family: var(--serif);
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      font-weight: 400;
+    }
+
+    .couple-card p {
+      margin: 0.35rem 0;
+      color: var(--ink-soft);
+      font-size: 0.76rem;
+      line-height: 1.7;
+    }
+
+    .couple-card .role {
+      margin-bottom: 0.55rem;
+      color: #9b7234;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .details {
+      background: var(--paper-deep);
+    }
+
+    .timeline {
+      display: grid;
+      position: relative;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .timeline::before {
+      position: absolute;
+      top: 15px;
+      right: 13%;
+      left: 13%;
+      height: 1px;
+      background: rgba(156, 73, 56, 0.42);
+      content: "";
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 2.2rem 0.6rem 0;
+      text-align: center;
+    }
+
+    .timeline-item::before {
+      position: absolute;
+      top: 9px;
+      left: calc(50% - 6px);
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--paper-deep);
+      border-radius: 50%;
+      background: var(--rust);
+      box-shadow: 0 0 0 1px var(--rust);
+      content: "";
+    }
+
+    .timeline-date {
+      color: #9b7234;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .timeline-item h3 {
+      margin: 0.7rem 0 0.4rem;
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.72rem;
+      line-height: 1.7;
+    }
+
+    .venue-card {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      margin-top: 4rem;
+      border: 1px solid rgba(73, 51, 40, 0.16);
+      background: rgba(255, 252, 245, 0.55);
+    }
+
+    .venue-art {
+      display: grid;
+      min-height: 245px;
+      place-items: center;
+      overflow: hidden;
+      color: inherit;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 252, 245, 0.35), transparent 58%),
+        linear-gradient(145deg, #ddc69b, #b99559);
+      text-decoration: none;
+      transition: filter 0.2s ease;
+    }
+
+    .venue-art:hover {
+      filter: brightness(1.06);
+    }
+
+    .venue-art span {
+      display: grid;
+      width: 130px;
+      height: 130px;
+      place-items: center;
+      border: 1px solid rgba(255, 252, 245, 0.8);
+      border-radius: 50%;
+      color: #fffaf0;
+      font-family: var(--serif);
+      font-size: 3.5rem;
+    }
+
+    .venue-info {
+      align-self: center;
+      padding: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .venue-info h3 {
+      margin: 0.5rem 0 0.9rem;
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 400;
+    }
+
+    .venue-info p {
+      margin: 0 0 1.2rem;
+      color: var(--ink-soft);
+      font-size: 0.76rem;
+      line-height: 1.8;
+    }
+
+    .venue-info .button {
+      min-height: 42px;
+      padding: 0.6rem 1rem;
+      font-size: 0.62rem;
+    }
+
+    @media (max-width: 680px) {
+      .hero-inner .eyebrow {
+        font-size: 0.7rem;
+      }
+
+      .date-reveal {
+        grid-template-columns: repeat(3, minmax(68px, 88px));
+        gap: 0.5rem;
+      }
+
+      .scratch-card {
+        height: 72px;
+      }
+
+      .couple-grid {
+        grid-template-columns: 1fr;
+        margin-top: 2rem;
+      }
+
+      .couple-card {
+        min-height: 240px;
+      }
+
+      .timeline {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+
+      .timeline::before {
+        top: 10px;
+        bottom: 10px;
+        left: 8px;
+        width: 1px;
+        height: auto;
+      }
+
+      .timeline-item {
+        padding: 0 0 1.8rem 2rem;
+        text-align: left;
+      }
+
+      .timeline-item::before {
+        top: 4px;
+        left: 3px;
+      }
+
+      .venue-card {
+        grid-template-columns: 1fr;
+      }
+
+      .venue-art {
+        min-height: 185px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .door-frame {
+        width: 82vw;
+      }
+
+      .garden-side {
+        width: min(39vw, 270px);
+        opacity: 0.9;
+      }
+
+      .entrance-copy {
+        top: 2.5%;
+      }
+
+      .entrance-copy h1 {
+        font-size: 1.05rem;
+      }
+
+      .knock-button {
+        top: 57%;
+        font-size: 0.74rem;
+      }
+
+      .knock-button::before {
+        top: -60px;
+        left: calc(50% - 30px);
+        width: 60px;
+        height: 60px;
+      }
+
+      .knock-count {
+        top: 68%;
+      }
+
+      .site-header {
+        padding: 1rem 1.1rem;
+      }
+
+      .nav-links {
+        gap: 0.9rem;
+      }
+
+      .nav-links a {
+        display: none;
+      }
+
+      .nav-links a:last-of-type {
+        display: inline;
+      }
+
+      .hero {
+        min-height: 92svh;
+        padding-top: 7rem;
+      }
+
+      .hero-ganapati {
+        top: -4.2rem;
+        width: 58px;
+      }
+
+      .hero-title-frame {
+        width: min(100%, 290px);
+      }
+
+      .hero-backdrop video {
+        object-fit: cover;
+      }
+
+      .hero::before,
+      .hero::after {
+        top: 25%;
+        width: 37vw;
+        height: 57%;
+        opacity: 0.35;
+      }
+
+      .hero::before {
+        left: -9%;
+      }
+
+      .hero::after {
+        right: -9%;
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-card {
+        min-height: auto;
+        padding: 2rem 1.2rem;
+      }
+
+      .detail-symbol {
+        margin-bottom: 0.85rem;
+      }
+
+      .footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-height: 680px) and (min-width: 681px) {
+      .entrance-copy {
+        top: 3%;
+      }
+
+      .entrance-copy h1 {
+        margin-top: 0.35rem;
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <section class="entrance" id="entrance" aria-label="Wedding invitation entrance">
+      <video class="entrance-video" id="entrance-video" muted playsinline preload="auto" aria-hidden="true">
+        <source src="opening_door.mp4" type="video/mp4" />
+      </video>
+      <div class="entrance-copy">
+        <p class="eyebrow">A wedding invitation</p>
+        <h1>M. Manoj Kumar &amp; C. Boomika</h1>
+      </div>
+      <div class="garden-side" aria-hidden="true">
+        <svg viewBox="0 0 360 760" fill="none" preserveAspectRatio="xMidYMax slice">
+          <path d="M28 790C97 689 31 595 123 482S104 273 291 93" stroke="#3d4d2c" stroke-width="8" />
+          <path
+            d="M58 656C21 634 6 594 17 569c37 10 57 42 41 87Zm68-158c-48-7-74-37-69-66 44 0 73 25 69 66Zm-42 42c-42 5-72-18-74-47 41-14 73 3 74 47Zm92-210c-46-17-63-51-51-76 41 11 61 39 51 76Zm53-82c-17-43-3-79 24-89 25 34 17 67-24 89Zm48-75c4-48 34-72 60-62-4 42-27 65-60 62Z"
+            fill="#4b6337" stroke="#313e26" stroke-width="4" />
+          <path
+            d="M95 719c-38-25-47-62-27-82 38 20 48 52 27 82Zm124-338c-43-2-68-30-61-57 43 4 67 27 61 57Zm31-176c-6-44 17-74 45-70 14 42-2 68-45 70Z"
+            fill="#73844a" stroke="#3b4b2b" stroke-width="3" />
+          <g fill="#bb70a5" stroke="#f1c8df" stroke-width="3">
+            <circle cx="309" cy="89" r="8" />
+            <circle cx="300" cy="76" r="8" />
+            <circle cx="319" cy="74" r="8" />
+            <circle cx="324" cy="96" r="8" />
+            <circle cx="300" cy="101" r="8" />
+            <circle cx="76" cy="538" r="7" />
+            <circle cx="66" cy="527" r="7" />
+            <circle cx="83" cy="524" r="7" />
+            <circle cx="87" cy="542" r="7" />
+            <circle cx="67" cy="548" r="7" />
+            <circle cx="139" cy="479" r="7" />
+            <circle cx="130" cy="467" r="7" />
+            <circle cx="148" cy="465" r="7" />
+            <circle cx="151" cy="484" r="7" />
+            <circle cx="132" cy="490" r="7" />
+          </g>
+          <circle cx="309" cy="88" r="4" fill="#e3b354" />
+          <circle cx="76" cy="538" r="3" fill="#e3b354" />
+          <circle cx="140" cy="479" r="3" fill="#e3b354" />
+        </svg>
+      </div>
+      <div class="garden-side right" aria-hidden="true">
+        <svg viewBox="0 0 360 760" fill="none" preserveAspectRatio="xMidYMax slice">
+          <path d="M28 790C97 689 31 595 123 482S104 273 291 93" stroke="#3d4d2c" stroke-width="8" />
+          <path
+            d="M58 656C21 634 6 594 17 569c37 10 57 42 41 87Zm68-158c-48-7-74-37-69-66 44 0 73 25 69 66Zm-42 42c-42 5-72-18-74-47 41-14 73 3 74 47Zm92-210c-46-17-63-51-51-76 41 11 61 39 51 76Zm53-82c-17-43-3-79 24-89 25 34 17 67-24 89Zm48-75c4-48 34-72 60-62-4 42-27 65-60 62Z"
+            fill="#4b6337" stroke="#313e26" stroke-width="4" />
+          <path
+            d="M95 719c-38-25-47-62-27-82 38 20 48 52 27 82Zm124-338c-43-2-68-30-61-57 43 4 67 27 61 57Zm31-176c-6-44 17-74 45-70 14 42-2 68-45 70Z"
+            fill="#73844a" stroke="#3b4b2b" stroke-width="3" />
+          <g fill="#bb70a5" stroke="#f1c8df" stroke-width="3">
+            <circle cx="309" cy="89" r="8" />
+            <circle cx="300" cy="76" r="8" />
+            <circle cx="319" cy="74" r="8" />
+            <circle cx="324" cy="96" r="8" />
+            <circle cx="300" cy="101" r="8" />
+            <circle cx="76" cy="538" r="7" />
+            <circle cx="66" cy="527" r="7" />
+            <circle cx="83" cy="524" r="7" />
+            <circle cx="87" cy="542" r="7" />
+            <circle cx="67" cy="548" r="7" />
+            <circle cx="139" cy="479" r="7" />
+            <circle cx="130" cy="467" r="7" />
+            <circle cx="148" cy="465" r="7" />
+            <circle cx="151" cy="484" r="7" />
+            <circle cx="132" cy="490" r="7" />
+          </g>
+          <circle cx="309" cy="88" r="4" fill="#e3b354" />
+          <circle cx="76" cy="538" r="3" fill="#e3b354" />
+          <circle cx="140" cy="479" r="3" fill="#e3b354" />
+        </svg>
+      </div>
+      <div class="door-frame">
+        <div class="door" id="door" aria-hidden="true">
+          <div class="door-leaf">
+            <span class="door-panel"></span>
+            <svg class="door-carving" viewBox="0 0 300 500" aria-hidden="true">
+              <path
+                d="M150 470C85 428 52 389 71 348c12-26 52-41 88-56 54-22 81-52 62-89-13-26-49-33-76-50-47-30-48-70 5-119M150 470c65-42 98-81 79-122-12-26-52-41-88-56-54-22-81-52-62-89 13-26 49-33 76-50 47-30 48-70-5-119" />
+              <path
+                d="M105 396c-38 2-59-18-56-45 33-4 57 13 56 45Zm92-43c36-5 57-28 47-53-33 0-53 21-47 53Zm-65-111c-37-7-52-31-40-55 32 6 49 28 40 55Zm42-4c36-9 49-34 34-56-30 8-44 31-34 56Zm-19-109c-27-15-31-39-12-55 26 15 31 37 12 55Zm-22 0c-27-15-31-39-12-55" />
+              <path class="carved-leaf"
+                d="M145 291c-43 4-68-13-70-38 36-8 64 6 70 38Zm10 0c43 4 68-13 70-38-36-8-64 6-70 38Zm-10-113c-35-2-54-20-50-42 31-1 52 15 50 42Zm10 0c35-2 54-20 50-42-31-1-52 15-50 42Z" />
+              <path class="carved-highlight"
+                d="M150 470C85 428 52 389 71 348c12-26 52-41 88-56 54-22 81-52 62-89-13-26-49-33-76-50-47-30-48-70 5-119M150 470c65-42 98-81 79-122-12-26-52-41-88-56-54-22-81-52-62-89 13-26 49-33 76-50 47-30 48-70-5-119" />
+            </svg>
+            <span class="door-panel lower"></span>
+            <span class="door-panel middle"></span>
+            <span class="door-hinge"></span>
+            <span class="door-hinge lower"></span>
+            <span class="door-handle"></span>
+          </div>
+          <div class="door-leaf">
+            <span class="door-panel"></span>
+            <svg class="door-carving" viewBox="0 0 300 500" aria-hidden="true">
+              <path
+                d="M150 470C85 428 52 389 71 348c12-26 52-41 88-56 54-22 81-52 62-89-13-26-49-33-76-50-47-30-48-70 5-119M150 470c65-42 98-81 79-122-12-26-52-41-88-56-54-22-81-52-62-89 13-26 49-33 76-50 47-30 48-70-5-119" />
+              <path
+                d="M105 396c-38 2-59-18-56-45 33-4 57 13 56 45Zm92-43c36-5 57-28 47-53-33 0-53 21-47 53Zm-65-111c-37-7-52-31-40-55 32 6 49 28 40 55Zm42-4c36-9 49-34 34-56-30 8-44 31-34 56Zm-19-109c-27-15-31-39-12-55 26 15 31 37 12 55Zm-22 0c-27-15-31-39-12-55" />
+              <path class="carved-leaf"
+                d="M145 291c-43 4-68-13-70-38 36-8 64 6 70 38Zm10 0c43 4 68-13 70-38-36-8-64 6-70 38Zm-10-113c-35-2-54-20-50-42 31-1 52 15 50 42Zm10 0c35-2 54-20 50-42-31-1-52 15-50 42Z" />
+              <path class="carved-highlight"
+                d="M150 470C85 428 52 389 71 348c12-26 52-41 88-56 54-22 81-52 62-89-13-26-49-33-76-50-47-30-48-70 5-119M150 470c65-42 98-81 79-122-12-26-52-41-88-56-54-22-81-52-62-89 13-26 49-33 76-50 47-30 48-70-5-119" />
+            </svg>
+            <span class="door-panel lower"></span>
+            <span class="door-panel middle"></span>
+            <span class="door-hinge"></span>
+            <span class="door-hinge lower"></span>
+            <span class="door-handle"></span>
+          </div>
+        </div>
+      </div>
+      <button class="knock-button" id="knock-button" type="button" aria-describedby="knock-status">
+        Knock on the door
+      </button>
+      <div class="knock-count" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <p class="visually-hidden" id="knock-status" aria-live="polite">Knock 3 times to open the invitation.</p>
+    </section>
+
+    <div class="page" id="page">
+      <header class="site-header">
+        <a class="wordmark" href="#home" aria-label="M. Manoj Kumar and C. Boomika, home">M <span
+            aria-hidden="true">&amp;</span> B</a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#story">Our story</a>
+          <a href="#details">The day</a>
+          <a href="#rsvp">RSVP</a>
+          <button class="audio-toggle" id="audio-toggle" type="button" aria-pressed="true"
+            aria-label="Turn background music off">
+            <span class="audio-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="audio-label">Sound on</span>
+          </button>
+        </nav>
+      </header>
+
+      <audio id="background-music" src="bgm.mp3" loop preload="none" aria-hidden="true"></audio>
+
+      <section class="hero" id="home">
+        <div class="hero-backdrop" aria-hidden="true">
+          <video muted loop playsinline preload="metadata">
+            <source src="yellow%20ring%20vid%201.mp4" type="video/mp4" />
+          </video>
+          <video muted loop playsinline preload="metadata">
+            <source src="yellow%20ring%20video%202.mp4" type="video/mp4" />
+          </video>
+          <span class="hero-backdrop-wash"></span>
+        </div>
+        <div class="hero-inner">
+          <img class="hero-ganapati" src="ganapati%201.png" alt="" aria-hidden="true" />
+          <p class="eyebrow">|| Om Sri Ganeshaya Namah ||</p>
+          <span class="hero-ornament" aria-hidden="true"></span>
+          <div class="hero-title-frame">
+            <img style="top: 5px; left: -15px;" src="circle%20ring%201.png" alt="" aria-hidden="true" />
+            <h1>Manoj Kumar <span>&amp;</span>Boomika</h1>
+          </div>
+          <p class="hero-subtitle" id="hero-subtitle" aria-label="Together, we begin our forever">
+            <span id="typed-line" aria-hidden="true">Together, we begin our forever</span><span class="typing-cursor"
+              aria-hidden="true"></span>
+          </p>
+          <p class="hero-date">With the blessings of our families</p>
+          <div class="date-reveal" aria-label="Scratch each card to reveal our wedding date">
+            <div class="scratch-unit">
+              <div class="scratch-card">
+                <span class="scratch-value">28</span>
+                <canvas aria-hidden="true"></canvas>
+                <button class="reveal-button" type="button" aria-label="Reveal wedding day, 28">Reveal</button>
+              </div>
+              <span class="scratch-label">DAY</span>
+            </div>
+            <div class="scratch-unit">
+              <div class="scratch-card">
+                <span class="scratch-value">JAN</span>
+                <canvas aria-hidden="true"></canvas>
+                <button class="reveal-button" type="button" aria-label="Reveal wedding month, January">Reveal</button>
+              </div>
+              <span class="scratch-label">MONTH</span>
+            </div>
+            <div class="scratch-unit">
+              <div class="scratch-card">
+                <span class="scratch-value">2027</span>
+                <canvas aria-hidden="true"></canvas>
+                <button class="reveal-button" type="button" aria-label="Reveal wedding year, 2027">Reveal</button>
+              </div>
+              <span class="scratch-label">YEAR</span>
+            </div>
+          </div>
+          <p class="hero-location">NRP Mahal · Kovilambakkam, Tamil Nadu</p>
+          <a class="button" href="#details">View the celebrations</a>
+        </div>
+        <a class="scroll-cue" href="#countdown">A little more</a>
+      </section>
+
+      <section class="countdown reveal-on-scroll" id="countdown">
+        <p class="eyebrow">The countdown begins</p>
+        <h2 class="section-heading">Counting down</h2>
+        <p class="countdown-date">Thursday, 28 January 2027 · 9:00–10:30 AM</p>
+        <div class="countdown-grid" aria-label="Time until the wedding">
+          <div class="countdown-unit"><strong id="count-days">--</strong><span>DAYS</span></div>
+          <div class="countdown-unit"><strong id="count-hours">--</strong><span>HOURS</span></div>
+          <div class="countdown-unit"><strong id="count-minutes">--</strong><span>MINUTES</span></div>
+          <div class="countdown-unit"><strong id="count-seconds">--</strong><span>SECONDS</span></div>
+        </div>
+      </section>
+
+      <section class="section story reveal-on-scroll" id="story">
+        <div class="section-inner story-inner">
+          <p class="eyebrow">Two hearts, one beautiful beginning</p>
+          <h2 class="section-heading">Meet the couple</h2>
+          <p class="story-copy">Every journey has a beginning, every story has a chapter, and every heart has its
+            soulmate. With the love and blessings of our families, we begin our forever.</p>
+          <div class="couple-grid">
+            <article class="couple-card">
+              <span class="couple-monogram" aria-hidden="true">M</span>
+              <p class="role">The groom</p>
+              <h3>M. Manoj Kumar</h3>
+              <p>With love from our family</p>
+            </article>
+            <article class="couple-card">
+              <span class="couple-monogram" aria-hidden="true">B</span>
+              <p class="role">The bride</p>
+              <h3>C. Boomika</h3>
+              <p>With love from our family</p>
+            </article>
+          </div>
+          <span class="story-flourish" aria-hidden="true">together, forever</span>
+        </div>
+      </section>
+
+      <section class="section details reveal-on-scroll" id="details">
+        <div class="section-inner">
+          <div class="details-heading">
+            <p class="eyebrow">Joyfully, we invite you</p>
+            <h2 class="section-heading">The celebrations</h2>
+          </div>
+          <ol class="timeline">
+            <li class="timeline-item">
+              <span class="timeline-date">Wednesday, 27 January 2027 · 6:30 PM onwards</span>
+              <h3>Reception</h3>
+              <p>Join us for an evening of celebration</p>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-date">Thursday, 28 January 2027 · 9:00–10:30 AM</span>
+              <h3>Wedding Ceremony</h3>
+              <p>We look forward to celebrating with you</p>
+            </li>
+          </ol>
+          <article class="venue-card">
+            <a class="venue-art" href="https://maps.app.goo.gl/vVpoCz6R4WruGJjL6" target="_blank"
+              rel="noopener noreferrer" aria-label="Open NRP Mahal in Google Maps"><span aria-hidden="true">⌖</span></a>
+            <div class="venue-info">
+              <p class="eyebrow">The place</p>
+              <h3>NRP Mahal</h3>
+              <p>513, Sunnambu Kolathur Main Rd,<br />Kovilambakkam, Tambaram,<br />Tamil Nadu 600129</p>
+              <a class="button" href="https://maps.app.goo.gl/vVpoCz6R4WruGJjL6" target="_blank"
+                rel="noopener noreferrer">Open in Google Maps</a>
+            </div>
+          </article>
+          <p class="story-note">Festive attire · We can’t wait to celebrate with you.</p>
+        </div>
+      </section>
+
+      <section class="section rsvp reveal-on-scroll" id="rsvp">
+        <div class="section-inner">
+          <p class="eyebrow">The best day is better with you</p>
+          <h2 class="section-heading">We’d love to celebrate with you</h2>
+          <p class="rsvp-copy">Reception · 27 January 2027 · 6:30 PM onwards</p>
+          <a class="button" href="https://maps.app.goo.gl/vVpoCz6R4WruGJjL6" target="_blank"
+            rel="noopener noreferrer">Get directions</a>
+          <p class="rsvp-email">Wedding · 28 January 2027 · 9:00–10:30 AM</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>With love, Manoj Kumar &amp; Boomika</p>
+        <p>Made for our favourite people · <a href="#home">Back to top ↑</a></p>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const entrance = document.querySelector("#entrance");
+    const page = document.querySelector("#page");
+    const entranceVideo = document.querySelector("#entrance-video");
+    const knockButton = document.querySelector("#knock-button");
+    const knockStatus = document.querySelector("#knock-status");
+    const knockDots = [...document.querySelectorAll(".knock-count span")];
+    const audioToggle = document.querySelector("#audio-toggle");
+    const audioLabel = document.querySelector("#audio-label");
+    const backgroundMusic = document.querySelector("#background-music");
+    const typedLine = document.querySelector("#typed-line");
+    const heroVideos = [...document.querySelectorAll(".hero-backdrop video")];
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const weddingDate = new Date("2027-01-28T09:00:00+05:30");
+
+    let knocks = 0;
+    let entranceFinished = false;
+    let audioContext;
+    let audioEnabled = true;
+    backgroundMusic.volume = 0.1;
+
+    function updateCountdown() {
+      const remaining = Math.max(0, weddingDate.getTime() - Date.now());
+      const seconds = Math.floor(remaining / 1000);
+      document.querySelector("#count-days").textContent = String(Math.floor(seconds / 86400));
+      document.querySelector("#count-hours").textContent = String(Math.floor((seconds % 86400) / 3600)).padStart(2, "0");
+      document.querySelector("#count-minutes").textContent = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+      document.querySelector("#count-seconds").textContent = String(seconds % 60).padStart(2, "0");
+    }
+
+    function revealDateCard(unit) {
+      unit.classList.add("is-revealed");
+    }
+
+    function initializeScratchCards() {
+      document.querySelectorAll(".scratch-unit").forEach((unit) => {
+        const canvas = unit.querySelector("canvas");
+        const context = canvas.getContext("2d", { willReadFrequently: true });
+        const bounds = canvas.getBoundingClientRect();
+        const scale = window.devicePixelRatio || 1;
+        canvas.width = Math.round(bounds.width * scale);
+        canvas.height = Math.round(bounds.height * scale);
+        context.scale(scale, scale);
+        const gradient = context.createLinearGradient(0, 0, bounds.width, bounds.height);
+        gradient.addColorStop(0, "#d4b568");
+        gradient.addColorStop(0.5, "#ead59a");
+        gradient.addColorStop(1, "#c8a85f");
+        context.fillStyle = gradient;
+        context.fillRect(0, 0, bounds.width, bounds.height);
+        context.fillStyle = "rgba(255, 250, 229, 0.48)";
+        for (let x = 7; x < bounds.width; x += 13) {
+          for (let y = 7; y < bounds.height; y += 13) {
+            context.beginPath();
+            context.arc(x, y, 0.8, 0, Math.PI * 2);
+            context.fill();
+          }
+        }
+        context.fillStyle = "#70572d";
+        context.font = "600 9px 'DM Sans', sans-serif";
+        context.textAlign = "center";
+        context.textBaseline = "middle";
+        context.fillText("SCRATCH HERE", bounds.width / 2, bounds.height / 2);
+
+        let isScratching = false;
+        let moveCount = 0;
+
+        function scratch(event) {
+          if (!isScratching || unit.classList.contains("is-revealed")) return;
+          const rect = canvas.getBoundingClientRect();
+          context.globalCompositeOperation = "destination-out";
+          context.lineWidth = 27;
+          context.lineCap = "round";
+          context.lineJoin = "round";
+          context.lineTo(event.clientX - rect.left, event.clientY - rect.top);
+          context.stroke();
+          context.beginPath();
+          context.moveTo(event.clientX - rect.left, event.clientY - rect.top);
+          moveCount += 1;
+          if (moveCount % 10 === 0) checkScratchProgress();
+        }
+
+        function checkScratchProgress() {
+          const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+          let cleared = 0;
+          for (let alpha = 3; alpha < pixels.length; alpha += 4) {
+            if (pixels[alpha] < 32) cleared += 1;
+          }
+          if (cleared / (pixels.length / 4) > 0.45) revealDateCard(unit);
+        }
+
+        canvas.addEventListener("pointerdown", (event) => {
+          isScratching = true;
+          canvas.setPointerCapture(event.pointerId);
+          context.beginPath();
+          context.moveTo(event.offsetX, event.offsetY);
+          scratch(event);
+        });
+        canvas.addEventListener("pointermove", scratch);
+        canvas.addEventListener("pointerup", () => {
+          isScratching = false;
+          checkScratchProgress();
+        });
+        canvas.addEventListener("pointercancel", () => {
+          isScratching = false;
+        });
+        unit.querySelector("button").addEventListener("click", () => revealDateCard(unit));
+      });
+    }
+
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+    initializeScratchCards();
+
+    function startHeroTyping() {
+      if (reducedMotion.matches) return;
+      const characters = Array.from(typedLine.textContent.trim());
+      typedLine.textContent = "";
+      let index = 0;
+      const typeNext = () => {
+        typedLine.textContent = characters.slice(0, index).join("");
+        index += 1;
+        if (index <= characters.length) window.setTimeout(typeNext, 58);
+      };
+      typeNext();
+    }
+
+    function playHeroVideos() {
+      if (reducedMotion.matches) return;
+      heroVideos.forEach((video) => {
+        video.play().catch((error) => console.error("Hero background video could not start.", error));
+      });
+    }
+
+    reducedMotion.addEventListener("change", (event) => {
+      if (event.matches) {
+        heroVideos.forEach((video) => video.pause());
+      } else if (entranceFinished) {
+        playHeroVideos();
+      }
+    });
+
+    if ("IntersectionObserver" in window) {
+      document.body.classList.add("motion-enabled");
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in-view");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal-on-scroll").forEach((section) => revealObserver.observe(section));
+    }
+
+    function getAudioContext() {
+      if (!audioContext) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        audioContext = new AudioContextClass();
+      }
+      if (audioContext.state === "suspended") audioContext.resume();
+      return audioContext;
+    }
+
+    function playKnock() {
+      const context = getAudioContext();
+      if (!context || !audioEnabled) return;
+      const now = context.currentTime;
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(115, now);
+      oscillator.frequency.exponentialRampToValueAtTime(62, now + 0.11);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start(now);
+      oscillator.stop(now + 0.16);
+    }
+
+    function startBackgroundMusic() {
+      if (!audioEnabled || !backgroundMusic.paused) return;
+      backgroundMusic.volume = 0.1;
+      backgroundMusic.play().catch((error) => {
+        console.error("Background music could not start.", error);
+        if (!audioEnabled) return;
+        audioEnabled = false;
+        audioToggle.setAttribute("aria-pressed", "false");
+        audioToggle.setAttribute("aria-label", "Background music could not be played");
+        audioLabel.textContent = "Sound unavailable";
+      });
+    }
+
+    function setAudioEnabled(enabled) {
+      audioEnabled = enabled;
+      audioToggle.setAttribute("aria-pressed", String(enabled));
+      audioToggle.setAttribute("aria-label", `Turn background music ${enabled ? "off" : "on"}`);
+      audioLabel.textContent = `Sound ${enabled ? "on" : "off"}`;
+      if (enabled && knocks >= 3) {
+        startBackgroundMusic();
+      } else if (!enabled) {
+        backgroundMusic.pause();
+      }
+    }
+
+    knockButton.addEventListener("click", () => {
+      if (knocks >= 3) return;
+      knocks += 1;
+      knockDots[knocks - 1].classList.add("is-hit");
+      knockStatus.textContent = `${knocks} of 3 knocks.`;
+      playKnock();
+      if (knocks < 3) {
+        knockButton.textContent = knocks === 1 ? "Two more knocks" : "One last knock";
+        return;
+      }
+
+      knockStatus.textContent = "The door is opening.";
+      knockButton.disabled = true;
+      if (audioEnabled) startBackgroundMusic();
+      entrance.classList.add("is-opening");
+      entranceVideo.currentTime = 0;
+      entranceVideo.play().catch(() => { });
+      const finishEntrance = () => {
+        if (entranceFinished) return;
+        entranceFinished = true;
+        page.classList.add("is-visible");
+        entrance.classList.add("is-finished");
+        document.body.classList.add("is-unlocked");
+        knockStatus.textContent = "Welcome to M. Manoj Kumar and C. Boomika’s wedding website.";
+        playHeroVideos();
+        startHeroTyping();
+      };
+      entranceVideo.onended = finishEntrance;
+      window.setTimeout(finishEntrance, 5500);
+    });
+
+    audioToggle.addEventListener("click", () => setAudioEnabled(!audioEnabled));
+  </script>
+</body>
+
+</html>
